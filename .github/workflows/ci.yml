@@ -9,6 +9,8 @@ on:
 jobs:
   test-and-benchmark:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
     steps:
     - uses: actions/checkout@v4
     - name: Set up Python
@@ -24,7 +26,7 @@ jobs:
         python src/data_generator.py --records 25000
     - name: Run Pytest Suite
       run: |
-        pytest tests/test_suite.py -v
+        python -m pytest tests/test_suite.py -v
     - name: Run Latency Benchmarks
       run: |
         python tests/benchmark.py

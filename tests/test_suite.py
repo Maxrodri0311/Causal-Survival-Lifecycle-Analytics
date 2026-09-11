@@ -10,6 +10,9 @@ import numpy as np
 import polars as pl
 import pandas as pd
 
+# Asegurar path de importación tanto en ejecuciones locales como en CI Linux
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 from src.data_generator import generate_survival_dataset
 from src.core_engine import SurvivalAnalyticsEngine
 
