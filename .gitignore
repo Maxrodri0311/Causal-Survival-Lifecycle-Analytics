@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments
+.env
+.env.*
+venv/
+env/
+ENV/
+
+# Large generated data files (reproducible via run_demo.bat or src/data_generator.py)
+data/*.parquet
+data/raw_dataset.csv
+
+# Keep documentation samples and summaries
+!data/hazard_ratios_summary.csv
+!data/survival_curves_by_contract.csv
+!data/survival_curves_by_tier.csv
+!data/contract_risk_scoring_sample.csv
+
+# IDEs & System
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
