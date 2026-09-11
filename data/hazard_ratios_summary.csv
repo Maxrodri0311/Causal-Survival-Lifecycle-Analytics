@@ -1,0 +1,7 @@
+feature,coefficient_beta,standard_error,hazard_ratio,hr_ci_lower_95,hr_ci_upper_95,wald_z,p_value,business_impact
+sla_breaches,0.5257,0.0064,1.6916,1.6707,1.7128,82.68,0.0,Incrementa el riesgo instantáneo de Churn en +69.2%
+support_ticket_density,0.2633,0.0034,1.3012,1.2927,1.3098,78.34,0.0,Incrementa el riesgo instantáneo de Churn en +30.1%
+nps_score,-0.2436,0.0036,0.7838,0.7783,0.7893,-68.0,0.0,Reduce el riesgo instantáneo de Churn en 21.6% (Factor Protector)
+is_month_to_month,0.8745,0.0125,2.3977,2.3398,2.457,70.15,0.0,Incrementa el riesgo instantáneo de Churn en +139.8%
+is_multi_year,-0.7264,0.0184,0.4836,0.4665,0.5014,-39.51,0.0,Reduce el riesgo instantáneo de Churn en 51.6% (Factor Protector)
+is_enterprise,-0.3715,0.017,0.6897,0.6672,0.7131,-21.89,0.0,Reduce el riesgo instantáneo de Churn en 31.0% (Factor Protector)
