@@ -1,14 +1,14 @@
 # 🧠 Fundamentos Teóricos, Física Matemática y Guía de Entrevista Técnica
-## GP-028: Polars‑Statsmodels Quick ML Pipeline (Inetum — Causal & Survival Lifecycle Analytics)
+## GP-028: Polars‑Statsmodels Quick ML Pipeline (Enterprise MSP Practice — Causal & Survival Lifecycle Analytics)
 **Autor Canónico:** Maximiliano Rodriguez ([maxrodri0311@gmail.com](mailto:maxrodri0311@gmail.com))  
-**Rol Objetivo:** Data Scientist / Analytics Engineer en Inetum  
+**Rol Objetivo:** Data Scientist / Analytics Engineer en Enterprise MSP Practice  
 **Stack de Inferencia:** Polars, NumPy, SciPy, DuckDB, PyArrow  
 
 ---
 
-## 🏛️ 1. Introducción y Dolor Crítico de Negocio en Inetum
+## 🏛️ 1. Introducción y Dolor Crítico de Negocio en Enterprise MSP Practice
 
-Inetum gestiona miles de contratos corporativos de externalización tecnológica, infraestructura en la nube y desarrollo de software para clientes Enterprise y Mid-Market. En este modelo contractual B2B, **perder un cliente en el mes 2 no es lo mismo que perderlo en el mes 36 tras haber amortizado el costo de adquisición (CAC)**.
+Enterprise MSP Practice gestiona miles de contratos corporativos de externalización tecnológica, infraestructura en la nube y desarrollo de software para clientes Enterprise y Mid-Market. En este modelo contractual B2B, **perder un cliente en el mes 2 no es lo mismo que perderlo en el mes 36 tras haber amortizado el costo de adquisición (CAC)**.
 
 Los equipos analíticos convencionales suelen abordar el *Churn* como un problema estático de clasificación binaria ("¿Se fue o se quedó?"), utilizando modelos como Regresión Logística o XGBoost sobre ventanas de tiempo arbitrarias (ej. últimos 90 días). Este enfoque adolece de **sesgos matemáticos estructurales** que distorsionan las decisiones de la dirección general.
 
@@ -99,9 +99,9 @@ Optimizamos el logaritmo negativo $-\ln L_p(\beta)$ mediante **L-BFGS-B vectoriz
 
 ## 🎙️ 6. Guion de Entrevista Técnica: 10 Preguntas Trampa & Respuestas de Nivel Staff
 
-### ❓ P1: ¿Por qué utilizaste un modelo de Cox en lugar de un clasificador binario como Random Forest o XGBoost para predecir Churn en Inetum?
+### ❓ P1: ¿Por qué utilizaste un modelo de Cox en lugar de un clasificador binario como Random Forest o XGBoost para predecir Churn en Enterprise MSP Practice?
 > **💡 Respuesta Estratégica:**
-> *"Porque en un negocio de servicios corporativos como Inetum, el churn no es un evento binario en el vacío, sino un proceso dinámico en el tiempo. Clasificadores como XGBoost ignoran el tiempo de exposición de clientes activos (censura por derecha) y tratan igual una cancelación al mes 1 que al mes 30. Cox no solo maneja la censura sin sesgos, sino que su Verosimilitud Parcial permite cuantificar Hazard Ratios exactos por cada cláusula contractual y SLA sin necesidad de imponer una distribución rígida a la tasa de fallo base."*
+> *"Porque en un negocio de servicios corporativos como Enterprise MSP Practice, el churn no es un evento binario en el vacío, sino un proceso dinámico en el tiempo. Clasificadores como XGBoost ignoran el tiempo de exposición de clientes activos (censura por derecha) y tratan igual una cancelación al mes 1 que al mes 30. Cox no solo maneja la censura sin sesgos, sino que su Verosimilitud Parcial permite cuantificar Hazard Ratios exactos por cada cláusula contractual y SLA sin necesidad de imponer una distribución rígida a la tasa de fallo base."*
 
 ### ❓ P2: ¿Qué es exactamente la "censura por derecha" y cómo la gestiona tu pipeline en Polars?
 > **💡 Respuesta Estratégica:**
@@ -111,7 +111,7 @@ Optimizamos el logaritmo negativo $-\ln L_p(\beta)$ mediante **L-BFGS-B vectoriz
 > **💡 Respuesta Estratégica:**
 > *"El supuesto de Riesgos Proporcionales (Proportional Hazards Assumption): la razón de riesgos entre dos sujetos es constante a lo largo del tiempo ($\lambda(t|X_1)/\lambda(t|X_2) = \exp(\beta^T(X_1 - X_2))$). Para validarlo, calculamos los Residuos de Schoenfeld para cada covariable y realizamos un test de correlación con el tiempo. Si la correlación no es estadísticamente diferente de cero ($p > 0.05$), el supuesto se sostiene. Si una variable viola el supuesto (ej. efecto que decae en el tiempo), estratificamos la variable o incorporamos coeficientes variables en el tiempo $\beta(t)$."*
 
-### ❓ P4: ¿Cómo se interpreta un Hazard Ratio de 1.69 en la variable `sla_breaches` para los directores de Inetum?
+### ❓ P4: ¿Cómo se interpreta un Hazard Ratio de 1.69 en la variable `sla_breaches` para los directores de Enterprise MSP Practice?
 > **💡 Respuesta Estratégica:**
 > *"Significa que, manteniendo constantes todas las demás variables (tipo de contrato, tier de cliente, tickets y NPS), cada incumplimiento de SLA adicional multiplica la tasa instantánea de cancelación por 1.6916, es decir, un incremento neto del +69.2% en el riesgo instantáneo de pérdida del cliente. Esta métrica le permite al director de operaciones cuantificar el costo financiero directo de penalizaciones en la infraestructura."*
 
@@ -133,7 +133,7 @@ Optimizamos el logaritmo negativo $-\ln L_p(\beta)$ mediante **L-BFGS-B vectoriz
 
 ### ❓ P9: ¿Cómo calcularías la Mediana de Supervivencia a partir de la curva de Kaplan-Meier?
 > **💡 Respuesta Estratégica:**
-> *"La mediana de supervivencia es el instante de tiempo más temprano $t$ tal que $\hat{S}(t) \le 0.50$. En nuestro dataset global de Inetum, la mediana se alcanza en $t = 16.9$ meses. Si la curva nunca desciende por debajo de 0.50 dentro del horizonte de observación, la mediana de supervivencia se define formalmente como 'no alcanzada' (unbound), lo cual es frecuente en contratos Enterprise con baja rotación."*
+> *"La mediana de supervivencia es el instante de tiempo más temprano $t$ tal que $\hat{S}(t) \le 0.50$. En nuestro dataset global de Enterprise MSP Practice, la mediana se alcanza en $t = 16.9$ meses. Si la curva nunca desciende por debajo de 0.50 dentro del horizonte de observación, la mediana de supervivencia se define formalmente como 'no alcanzada' (unbound), lo cual es frecuente en contratos Enterprise con baja rotación."*
 
 ### ❓ P10: ¿Qué harías si el volumen de contratos se incrementa a 5 millones de registros?
 > **💡 Respuesta Estratégica:**

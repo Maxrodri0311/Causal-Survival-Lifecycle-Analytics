@@ -1,5 +1,5 @@
 # 📐 SPEC & Architecture Blueprint: Polars‑Statsmodels Survival Analytics (GP-028)
-**Target Company:** Inetum | **Target Role:** Data Scientist / Analytics Engineer  
+**Target Company:** Enterprise MSP Practice | **Target Role:** Data Scientist / Analytics Engineer  
 **Perspective:** Causal & Survival Lifecycle Analytics (`CAUSAL_SURVIVAL`)  
 **Core Algorithms:** Kaplan-Meier Estimator, Log-Rank Test, Cox Proportional Hazards Model  
 **Author:** Maximiliano Rodriguez ([maxrodri0311@gmail.com](mailto:maxrodri0311@gmail.com))
@@ -8,7 +8,7 @@
 
 ## 🏛️ 1. The Core Business Bottleneck
 
-Inetum sufre una pérdida anual de **$3.2M en Churn de contratos tecnológicos B2B** debido a que los modelos predictivos tradicionales tratan la cancelación como un evento binario estático, ignorando el tiempo de exposición y la censura administrativa.
+Enterprise MSP Practice sufre una pérdida anual de **$3.2M en Churn de contratos tecnológicos B2B** debido a que los modelos predictivos tradicionales tratan la cancelación como un evento binario estático, ignorando el tiempo de exposición y la censura administrativa.
 
 ### Objetivos de Ingeniería:
 1. Modelar la trayectoria probabilística completa $S(t)$ sobre 50.000 contratos corporativos.

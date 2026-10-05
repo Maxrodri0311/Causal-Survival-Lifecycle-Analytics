@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title "Polars-Statsmodels Quick ML Pipeline - Inetum"
+title "Polars-Statsmodels Quick ML Pipeline - Enterprise MSP Practice"
 color 0B
 
 echo ===============================================================================
-echo   POLARS-STATSMODELS QUICK ML PIPELINE (GP-028) -- INETUM
+echo   POLARS-STATSMODELS QUICK ML PIPELINE (GP-028) -- Enterprise MSP Practice
 echo   Causal and Survival Lifecycle Analytics, Kaplan-Meier and Cox Hazard Model
 echo ===============================================================================
 echo.
@@ -56,7 +56,7 @@ if %errorlevel% neq 0 (
 
 echo.
 echo ===============================================================================
-echo   [SUCCESS] INETUM SURVIVAL ANALYTICS DEMO COMPLETED (100%% GREEN STATE)
+echo   [SUCCESS] Enterprise MSP Practice SURVIVAL ANALYTICS DEMO COMPLETED (100%% GREEN STATE)
 echo   * Parquet Dataset: data\raw_dataset.parquet
 echo   * Power BI Curves: data\survival_curves_by_contract.csv
 echo   * Hazard Ratios: data\hazard_ratios_summary.csv

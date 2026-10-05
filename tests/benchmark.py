@@ -1,5 +1,5 @@
 """
-tests/benchmark.py - Medición Cuantitativa Real de Latencia p50, p95 y p99 (Inetum)
+tests/benchmark.py - Medición Cuantitativa Real de Latencia p50, p95 y p99 (Enterprise MSP Practice)
 Sin placeholders ni simulaciones: ejecuta 30 iteraciones reales con time.perf_counter()
 sobre el motor de supervivencia vectorizado con Polars y SciPy.
 """

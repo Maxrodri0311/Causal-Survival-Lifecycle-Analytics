@@ -1,6 +1,6 @@
 """
 src/data_generator.py - Motor Estocástico de Datos de Supervivencia (50,000+ Contratos)
-Modela la física matemática de supervivencia con censura por derecha para Inetum.
+Modela la física matemática de supervivencia con censura por derecha para Enterprise MSP Practice.
 Stack: NumPy, Pandas, PyArrow, Polars compatible.
 """
 
@@ -27,7 +27,7 @@ def generate_survival_dataset(num_records: int = 50000, output_path: str = "data
     - Duración observada: Y_i = min(T_i, C_i, 48)
     - Indicador de fallo: E_i = I(T_i <= C_i y T_i <= 48)
     """
-    print(f"[Data Generator] Generando {num_records:,} contratos B2B con censura por derecha para Inetum...")
+    print(f"[Data Generator] Generando {num_records:,} contratos B2B con censura por derecha para Enterprise MSP Practice...")
     start_time = time.time()
     np.random.seed(seed)
     
@@ -137,7 +137,7 @@ def generate_survival_dataset(num_records: int = 50000, output_path: str = "data
     return df
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Generador de Supervivencia Estocástica - Inetum")
+    parser = argparse.ArgumentParser(description="Generador de Supervivencia Estocástica - Enterprise MSP Practice")
     parser.add_argument("--records", type=int, default=50000, help="Número de contratos a simular")
     parser.add_argument("--output", type=str, default="data/raw_dataset.parquet", help="Ruta del archivo Parquet")
     parser.add_argument("--seed", type=int, default=42, help="Semilla para reproducibilidad")

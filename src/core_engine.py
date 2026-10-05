@@ -1,5 +1,5 @@
 """
-src/core_engine.py - Motor Analítico de Supervivencia de Alto Rendimiento (Inetum)
+src/core_engine.py - Motor Analítico de Supervivencia de Alto Rendimiento (Enterprise MSP Practice)
 Implementa Kaplan-Meier vectorizado, Log-Rank Test y Modelo de Riesgos Proporcionales de Cox.
 Stack: Polars, NumPy, SciPy, PyArrow.
 """
